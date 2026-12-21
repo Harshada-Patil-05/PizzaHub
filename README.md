@@ -1,148 +1,218 @@
-# PizzaHub - Online Pizza Ordering System (MERN)
+# PizzaHub – Online Pizza Ordering System
 
-> PizzaHub is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) web application designed to deliver a seamless online pizza ordering experience. The platform enables users to customize pizzas with dynamic ingredient selection, securely place orders, and track order status in real time.
-It features a responsive user interface, a powerful admin dashboard for managing orders and inventory, automated inventory updates, secure JWT-based authentication, Razorpay payment integration, and email notifications.
-This project demonstrates end-to-end full-stack development, RESTful API design, secure authentication, state management with Redux Toolkit, and deployment-ready architecture.
+PizzaHub is a full-stack MERN application that provides an online pizza ordering experience. Users can explore pizzas, customize their orders using different ingredients, place orders, and view their order history. Administrators can manage pizzas, orders, and ingredient inventory through an admin dashboard.
 
-## Live Preview Project
+The application includes JWT-based authentication, role-based access, Razorpay payment integration, email notifications, and inventory management.
 
-[Live Preview](https://pizzahub-online.vercel.app/)
+## Live Demo
 
-## Features
+**Frontend:** [PizzaHub – Live Application](https://pizzahub-online.vercel.app/)
 
-- **User & Admin Authentication:** Secure login and registration system with role-based access control for users and administrators.
-- **Pizza Management System:** Full CRUD operations for pizzas, allowing both admins and users to create custom pizzas with various ingredients (bases, sauces, cheeses, veggies).
-- **Inventory Management:** Complete tracking system for pizza ingredients with quantity monitoring, threshold alerts, and price management for bases, sauces, cheeses, and vegetables.
-- **Order Processing System:** End-to-end order management with order creation, status tracking, and delivery monitoring functionality.
-- **Payment Integration:** Secure payment processing through Razorpay API with order checkout capabilities and payment verification.
-- **Multi-level Access Control:** Differentiated capabilities for users and admins, with specific permissions for pizza creation, order management, and inventory control.
-- **Order History & Tracking:** Users can view their order history and track current order status through the delivery process.
-- **Admin Dashboard:** Comprehensive order management system allowing admins to view all orders, update order status, and manage inventory levels.
-- **Automatic Inventory Deduction:** System automatically updates ingredient quantities when orders are placed to maintain accurate inventory levels.
+**GitHub Repository:** [PizzaHub](https://github.com/Harshada-Patil-05/PizzaHub)
 
-## Built With
+## Key Features
 
-- **Frontend:** React.js (Vite.js) (Tailwind CSS) (React Router) (@reduxjs/toolkit) (React Redux) ()
-- **Backend:** Node.js (Express) (bcryptjs) (cors) (dotenv) (express-async-handler) (jsonwebtoken)
-- **Database:** MongoDB (Atlas) (Mongoose) (MongoDB Compass)
-- **Payment:** Razorpay API (Test Mode)
-- **Authentication:** JSON Web Tokens (JWT)
-- **Email Notifications:** Nodemailer
-- **Version Control:** Git and GitHub
+### User Features
+- User registration, login, and authentication.
+- Email verification and password reset functionality.
+- Browse available pizzas.
+- Customize pizzas using available bases, sauces, cheeses, and vegetables.
+- Add items to the cart and manage quantities.
+- Place orders through the checkout process.
+- Razorpay payment integration.
+- View order history and order status.
+
+### Admin Features
+- Admin authentication and role-based access.
+- Add, update, and manage pizza information.
+- View and manage customer orders.
+- Update order statuses.
+- Manage ingredient inventory.
+- Monitor ingredient quantities and inventory thresholds.
+
+### Additional Features
+- Redux Toolkit for centralized state management.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Email notifications using Nodemailer.
+- Automatic ingredient inventory deduction during order processing.
+- Responsive user interface.
+
+## Technology Stack
+
+| Area | Technologies |
+|---|---|
+| Frontend | React.js, Vite, Tailwind CSS |
+| Routing | React Router |
+| State Management | Redux Toolkit, React Redux |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+| Payments | Razorpay API |
+| Email | Nodemailer |
+| API Communication | Axios |
+| Version Control | Git, GitHub |
+| Deployment | Vercel, Render |
+
+## Application Architecture
+
+PizzaHub follows a client-server architecture.
+
+### Frontend
+- Built using React.js and Vite.
+- React Router handles application navigation.
+- Redux Toolkit manages application state, including users, cart, pizzas, orders, and inventory.
+- Axios is used to communicate with backend APIs.
+- Tailwind CSS provides responsive styling.
+
+### Backend
+- Built using Node.js and Express.js.
+- REST APIs handle authentication, pizza management, orders, and inventory.
+- Middleware handles authentication, authorization, and error handling.
+- Mongoose models manage communication with MongoDB.
+
+### Database
+MongoDB stores application data through Mongoose models, including:
+- Users
+- Admins
+- Pizzas
+- Orders
+- Ingredient inventory (bases, sauces, cheeses, and vegetables)
+
+### Order and Payment Flow
+1. A user selects pizzas and adds them to the cart.
+2. The user proceeds to checkout.
+3. The frontend initiates the Razorpay checkout process.
+4. Order information is sent to the backend.
+5. The backend processes the order and updates the relevant inventory records.
+6. The user can view the order in their order history.
 
 ## Getting Started
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/) - JavaScript runtime built on Chrome's V8 JavaScript engine
-- [NPM](https://www.npmjs.com/) - Node Package Manager
+Install the following before running the project:
 
-### Installation
+- [Node.js](https://nodejs.org/)
+- npm (included with Node.js)
+- MongoDB Atlas account or a local MongoDB installation
+- Razorpay account for payment integration
 
-1. **Clone the repository**
+### 1. Clone the Repository
 
-   ```sh
-      git clone https://github.com/itxSaaad/pizza-palette-app-mern-OIBSIP-task-1.git
-      cd pizza-palette-app-mern-OIBSIP-task-1
-   ```
+```bash
+git clone https://github.com/Harshada-Patil-05/PizzaHub.git
+cd PizzaHub
+```
 
-2. **Install dependencies**
+### 2. Install Dependencies
 
-   ```sh
-      # Install server dependencies
-      npm install
+Install backend dependencies:
 
-      # Install client dependencies
-      cd client
-      npm install
-      cd ..
-   ```
+```bash
+npm install
+```
 
-3. **Configure environment variables**
+Install frontend dependencies:
 
-   Create a `.env` file in the root directory:
+```bash
+cd client
+npm install
+cd ..
+```
 
-   ```sh
-       # Server Configuration
-       NODE_ENV=development
-       PORT=5000
+### 3. Configure Environment Variables
 
-       # MongoDB Connection
-       MONGO_URI=your_mongodb_uri
+Create a `.env` file in the root directory and add the required backend configuration:
 
-       # Authentication
-       JWT_SECRET=your_jwt_secret
-       SALT=10
+```env
+NODE_ENV=development
+PORT=5000
 
-       # Email Configuration
-       SENDER_EMAIL=your_email@example.com
-       SENDER_PASSWORD=your_email_password
-       SUPERADMIN_EMAIL=admin@example.com
+MONGO_URI=your_mongodb_connection_string
 
-       # Payment Gateway
-       RAZORPAY_KEY_ID=your_razorpay_key_id
-       RAZORPAY_KEY_SECRET=your_razorpay_key_secret
-   ```
+JWT_SECRET=your_jwt_secret
+SALT=10
 
-   Create a `.env` file in the client directory:
+SENDER_EMAIL=your_email
+SENDER_PASSWORD=your_email_app_password
+SUPERADMIN_EMAIL=your_admin_email
 
-   ```sh
-       VITE_SERVER_URL=http://localhost:5000
-       VITE_CLIENT_URL=http://localhost:3000
-       VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
-   ```
+RAZORPAY_KEY_ID=your_razorpay_key_id
+RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+```
 
-4. **Seed the database (Optional)**
+Create a `.env` file inside the `client` directory:
 
-   Populate the database with initial data:
+```env
+VITE_SERVER_URL=http://localhost:5000
+VITE_CLIENT_URL=http://localhost:3000
+VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
+```
 
-   ```sh
-       npm run data:import
-   ```
+**Note:** Use your own credentials and keep all secret keys private. Never upload `.env` files to GitHub.
 
-   To reset the database:
+### 4. Run the Application
 
-   ```sh
-       npm run data:destroy
-   ```
+Use the available npm scripts from the project root:
 
-5. **Start the application**
+```bash
+npm run dev
+```
 
-   ```sh
-      # Run both server and client
-      npm run dev
+To run the backend and frontend separately, use the scripts configured in the root `package.json`:
 
-      # Run server only
-      npm run server
+```bash
+npm run server
+npm run client
+```
 
-      # Run client only
-      npm run client
-   ```
+### 5. Access the Application
 
-6. **Access the application**
+- Frontend: Use the local URL displayed by Vite in your terminal.
+- Backend: `http://localhost:5000`
 
-- Frontend: [http://localhost:3000](http://localhost:3000)
-- Backend API: [http://localhost:5000](http://localhost:5000)
+Make sure MongoDB is connected and the required environment variables are configured.
 
-> **Note:** Make sure MongoDB is running locally or you're using MongoDB Atlas with the correct connection string.
+## Testing
 
-## Contributing
+The application should be checked for the following major workflows:
 
-Contributions are what make the open-source community such an amazing place to be learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+- User registration and login.
+- Email verification and password reset.
+- Pizza browsing and customization.
+- Cart operations and quantity updates.
+- Checkout and payment flow.
+- Order creation and order history.
+- Admin order management.
+- Inventory updates.
 
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
-Don't forget to give the project a star! Thanks again!
+## AI-Assisted Development Using Code0
 
-1. Fork the repo
-2. Clone the project
-3. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-4. Commit your changes (`git commit -m "Add some AmazingFeature"`)
-5. Push to the branch (`git push origin feature/AmazingFeature`)
-6. Open a pull request
+Code0 was used as part of the development and code-understanding workflow for the Frigga Labs assessment.
 
-## 👤 Developed By
-**Harshada Gulabrao Patil**  
-Full-Stack Web Developer  
+### Code0 Activities
 
-🔗 LinkedIn: [Harshada_Patil](https://www.linkedin.com/in/harshada-g-patil/)  
-📧 Email: harshupatil0405@gmail.com
+**1. Project Architecture Analysis**
+- Used Code0 to understand the existing PizzaHub project structure.
+- Reviewed frontend and backend entry points, major components, routes, controllers, and database models.
+- Analyzed how the frontend communicates with backend APIs.
+
+**Additional activities:** Add the other Code0 tasks here after completing and verifying them. For each task, mention the prompt or activity, what Code0 helped with, and what you checked or changed.
+
+## Future Improvements
+
+- Add automated backend API tests.
+- Improve payment verification and order consistency.
+- Strengthen validation and error handling.
+- Improve inventory transaction handling.
+- Add more detailed order tracking.
+
+## Developer
+
+**Harshada Gulabrao Patil**
+
+Full-Stack Web Developer
+
+- [LinkedIn](https://www.linkedin.com/in/harshada-g-patil/)
+- Email: harshupatil0405@gmail.com
