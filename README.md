@@ -191,14 +191,110 @@ The application should be checked for the following major workflows:
 
 Code0 was used as part of the development and code-understanding workflow for the Frigga Labs assessment.
 
-### Code0 Activities
+## 🤖 AI-Assisted Development Using Code0
 
-**1. Project Architecture Analysis**
-- Used Code0 to understand the existing PizzaHub project structure.
-- Reviewed frontend and backend entry points, major components, routes, controllers, and database models.
-- Analyzed how the frontend communicates with backend APIs.
+**AI Development Tool:** [Code0 – VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0)
 
-**Additional activities:** Add the other Code0 tasks here after completing and verifying them. For each task, mention the prompt or activity, what Code0 helped with, and what you checked or changed.
+Code0 was used as an AI-assisted development tool during the analysis, understanding, debugging and review of the PizzaHub MERN application. It helped examine the existing implementation, trace application workflows and identify areas requiring attention.
+
+The AI-generated suggestions and analysis were reviewed against the actual source code to maintain correctness and ensure an independent understanding of the implementation.
+
+### Development Activities Performed Using Code0
+
+#### 1. Project Architecture Analysis
+
+**Objective:** Understand the overall structure and organization of the existing MERN application.
+
+**How Code0 Helped:**
+- Analyzed the frontend and backend project structure.
+- Identified application entry points, major components, routes, controllers and database models.
+- Explained the responsibilities of different application modules.
+- Helped understand how the React frontend communicates with the Express backend.
+
+**Independent Verification:**
+- Inspected the frontend and backend source files.
+- Checked the application entry points and actual folder structure.
+- Compared the identified modules with their implementations.
+
+**Outcome:** Developed a clear understanding of the client-server architecture and the responsibilities of the major PizzaHub modules.
+
+#### 2. API Request Flow Analysis
+
+**Objective:** Understand how application requests move between the frontend, backend and database.
+
+**How Code0 Helped:**
+- Analyzed the API request flow for authentication, pizza management, orders and inventory.
+- Traced frontend API calls through Redux actions and Axios requests.
+- Examined Express route definitions and their corresponding controller operations.
+- Identified the middleware involved in authentication and authorization.
+
+**Independent Verification:**
+- Checked the actual frontend API calls and backend route definitions.
+- Reviewed the corresponding controller functions and middleware.
+- Compared the API endpoints with the operations performed by the application.
+
+**Outcome:** Improved understanding of the REST API structure and the interaction between frontend services, backend controllers and database operations.
+
+#### 3. Database Integration and Data Flow Review
+
+**Objective:** Understand how application data is structured, stored and updated in MongoDB.
+
+**How Code0 Helped:**
+- Analyzed Mongoose schemas and database models.
+- Reviewed the relationship between users, administrators, pizzas, orders and ingredient inventory.
+- Examined how order information is stored.
+- Analyzed the inventory update process during order processing.
+
+**Independent Verification:**
+- Inspected the Mongoose schema and model definitions.
+- Reviewed database operations in the corresponding controller functions.
+- Compared the reported data flow with the actual implementation.
+
+**Outcome:** Gained a better understanding of MongoDB integration, data organization and the flow of information between application modules.
+
+#### 4. Validation, Authentication and Error Handling Review
+
+**Objective:** Review the application's request validation, access control and error-handling mechanisms.
+
+**How Code0 Helped:**
+- Examined JWT-based authentication and role-based authorization.
+- Reviewed password hashing and authentication middleware.
+- Analyzed error-handling mechanisms in backend routes and controllers.
+- Identified potential weaknesses in request validation and access-control implementation.
+
+**Independent Verification:**
+- Inspected authentication and authorization middleware.
+- Reviewed controller-level validation and error responses.
+- Compared the identified issues with the actual implementation.
+
+**Outcome:** Improved understanding of application security and identified areas where validation, authorization and error handling could be strengthened.
+
+#### 5. Testing, Debugging and Improvement Analysis
+
+**Objective:** Review important application workflows and identify potential failure scenarios.
+
+**How Code0 Helped:**
+- Analyzed major workflows such as registration, login, pizza customization, cart operations, checkout, order management and inventory updates.
+- Helped identify potential edge cases and implementation inconsistencies.
+- Reviewed possible failure scenarios in order processing and database updates.
+- Provided suggestions for improving maintainability and reliability.
+
+**Independent Verification:**
+- Reviewed the relevant source code and application workflows.
+- Checked the identified scenarios against the existing implementation.
+- Evaluated suggestions before considering any implementation changes.
+
+**Outcome:** Developed a clearer testing approach, identified potential improvement areas and improved understanding of debugging and application reliability.
+
+### Key Learnings from Code0
+
+- Improved understanding of an existing full-stack MERN application.
+- Learned to trace frontend-to-backend API communication.
+- Gained better insight into MongoDB models and database operations.
+- Improved ability to review authentication, authorization and error handling.
+- Used AI-assisted analysis while independently checking the actual implementation.
+
+**Development Approach:** Code0 was used as an assistance tool for analysis and problem-solving. Final understanding and verification were based on the actual project implementation rather than relying blindly on AI-generated responses.
 
 ## Future Improvements
 
