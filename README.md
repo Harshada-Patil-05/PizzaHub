@@ -187,9 +187,6 @@ The application should be checked for the following major workflows:
 - Admin order management.
 - Inventory updates.
 
-## AI-Assisted Development Using Code0
-
-Code0 was used as part of the development and code-understanding workflow for the Frigga Labs assessment.
 
 ## 🤖 AI-Assisted Development Using Code0
 
